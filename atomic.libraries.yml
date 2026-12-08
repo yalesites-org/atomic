@@ -127,7 +127,7 @@ chosen-select:
     node_modules/@yalesites-org/component-library-twig/dist/js/components/01-atoms/forms/select/yds-select.js: {}
   dependencies:
     - core/once
-    - libraries/chosen
+    - chosen_lib/chosen
 calendar:
   js:
     # A real ES module, unlike every other component script here: the calendar and
