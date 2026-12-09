@@ -31,7 +31,7 @@
     ]
   },
   "dependencies": {
-    "@yalesites-org/component-library-twig": "1.91.1"
+    "@yalesites-org/component-library-twig": "1.91.2"
   },
   "bundleDependencies": [
     "@yalesites-org/component-library-twig"
