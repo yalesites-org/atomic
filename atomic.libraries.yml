@@ -36,6 +36,14 @@ views-basic-filter-scroll:
     - core/drupal
     - core/drupal.ajax
     - core/drupalSettings
+views-basic-filter-retry:
+  js:
+    js/views-basic-filter-retry.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupal.ajax
+    - core/drupalSettings
+    - core/jquery
 accordion:
   js:
     node_modules/@yalesites-org/component-library-twig/dist/js/components/02-molecules/accordion/yds-accordion.js: {}
@@ -55,6 +63,12 @@ secondary-nav:
   js:
     node_modules/@yalesites-org/component-library-twig/dist/js/components/03-organisms/menu/secondary-nav/yds-secondary-nav.js: {}
   dependencies:
+    - core/once
+image-banner:
+  js:
+    node_modules/@yalesites-org/component-library-twig/dist/js/components/02-molecules/banner/image/yds-image-banner.js: {}
+  dependencies:
+    - core/drupal
     - core/once
 reference-card:
   js:
@@ -115,7 +129,7 @@ chosen-select:
     node_modules/@yalesites-org/component-library-twig/dist/js/components/01-atoms/forms/select/yds-select.js: {}
   dependencies:
     - core/once
-    - libraries/chosen
+    - chosen_lib/chosen
 calendar:
   js:
     # A real ES module, unlike every other component script here: the calendar and
