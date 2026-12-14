@@ -4,6 +4,7 @@
 {% set image_banner__width = content.field_style_width.0['#markup']|default('site') %}
 
 {% block content %}
+  {{ attach_library('atomic/image-banner') }}
   {# Dial values are defaulted here (adapter layer); the video flag is computed
      from the media type and passed as a prop (the SDC boundary can't carry the
      pre-SDC context flag). #}
@@ -23,6 +24,7 @@
       {% if not image_banner__is_video %}
         {% embed "@atoms/images/image/yds-image.twig" with {
           figure__caption: content.field_text.0,
+          figure__caption__label: 'Banner caption',
         } %}
           {% block image__image %}
             {{ content.field_media }}
