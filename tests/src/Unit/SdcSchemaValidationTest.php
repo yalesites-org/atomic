@@ -635,6 +635,95 @@ class SdcSchemaValidationTest extends UnitTestCase {
   }
 
   /**
+   * Custom Cards (Wave 5): a wrong-typed prop fails.
+   *
+   * The schema has no enums, so the invalid case is a type violation.
+   */
+  public function testCustomCardsInvalidTypeFails(): void {
+    $this->assertNotEmpty($this->validate('custom-cards', [
+      'custom_card_collection__width' => 12,
+    ]));
+    $this->assertNotEmpty($this->validate('custom-cards', [
+      'custom_card_collection__heading' => ['not', 'a', 'string'],
+    ]));
+  }
+
+  /**
+   * Reference Card (Wave 5): wrong-typed featured and type props fail.
+   */
+  public function testReferenceCardInvalidFails(): void {
+    $this->assertNotEmpty($this->validate('reference-card', [
+      'card_collection__featured' => TRUE,
+    ]));
+    $this->assertNotEmpty($this->validate('reference-card', [
+      'card_collection__type' => 5,
+    ]));
+  }
+
+  /**
+   * Media Grid (Wave 3): an out-of-enum variation and a wrong-typed width fail.
+   */
+  public function testMediaGridInvalidFails(): void {
+    $this->assertNotEmpty($this->validate('media-grid', [
+      'media_grid__variation' => 'masonry',
+    ]));
+    $this->assertNotEmpty($this->validate('media-grid', [
+      'media_grid__width' => 7,
+    ]));
+  }
+
+  /**
+   * Component Wrapper (Wave 5): wrong-typed props fail.
+   *
+   * The heading level is a string ("2"), so a bare integer is rejected.
+   */
+  public function testComponentWrapperInvalidFails(): void {
+    $this->assertNotEmpty($this->validate('component-wrapper', [
+      'component_wrapper__heading__level' => 2,
+    ]));
+    $this->assertNotEmpty($this->validate('component-wrapper', [
+      'component_wrapper__alignment' => ['center'],
+    ]));
+  }
+
+  /**
+   * Slot contract: every slot a component's Twig reads is declared in its yml.
+   *
+   * Nested composition depends on these names. The expected slots come from
+   * the block('...') calls in each .twig file, so renaming a slot in either
+   * file without the other fails here.
+   *
+   * @dataProvider slotContractProvider
+   */
+  public function testSlotContract(string $name): void {
+    $dir = __DIR__ . "/../../../components/$name";
+    $meta = Yaml::parseFile("$dir/$name.component.yml");
+    $twig = file_get_contents("$dir/$name.twig");
+    $this->assertNotFalse($twig, "twig for $name should be readable");
+    preg_match_all("/block\\('([A-Za-z0-9_]+)'\\)/", $twig, $matches);
+    $rendered = array_values(array_unique($matches[1]));
+    $this->assertNotEmpty($rendered, "$name twig should read at least one slot");
+    $declared = array_keys($meta['slots'] ?? []);
+    sort($rendered);
+    sort($declared);
+    $this->assertSame($rendered, $declared, "$name slots declared in yml should match the slots its twig renders");
+  }
+
+  /**
+   * Components whose slot contract is checked.
+   */
+  public static function slotContractProvider(): array {
+    return [
+      'tiles' => ['tiles'],
+      'facts' => ['facts'],
+      'custom-cards' => ['custom-cards'],
+      'reference-card' => ['reference-card'],
+      'media-grid' => ['media-grid'],
+      'component-wrapper' => ['component-wrapper'],
+    ];
+  }
+
+  /**
    * View Embed (Wave 6): a fully-specified embed passes; null argument is ok.
    */
   public function testViewEmbedValid(): void {
