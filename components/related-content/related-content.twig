@@ -1,0 +1,16 @@
+{#
+ # SDC thin wrapper for the Related Content molecule. The view slot holds
+ # pre-rendered Views markup. It is captured with {% set %} so the molecule
+ # receives a Markup object, which stays truthy for an empty view exactly as
+ # the render array did before, keeping the list wrapper in the HTML.
+ #}
+{% set related_content__view_slot %}{{ block('view')|raw }}{% endset %}
+{{ include('@molecules/related-content/yds-related-content.twig', {
+  related_content__heading: related_content__heading,
+  related_content__heading_id: related_content__heading_id,
+  related_content__view: related_content__view_slot,
+  related_content__width: related_content__width,
+}, with_context = false) }}
+{% if false %}
+  {% block view %}{% endblock %}
+{% endif %}
