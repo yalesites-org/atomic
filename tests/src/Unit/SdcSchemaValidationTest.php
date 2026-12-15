@@ -358,6 +358,19 @@ class SdcSchemaValidationTest extends UnitTestCase {
   }
 
   /**
+   * Card Collection (Wave 5): valid dials pass; invalid type and size fail.
+   */
+  public function testCardCollection(): void {
+    $this->assertSame([], $this->validate('card-collection', [
+      'card_collection__type' => 'list',
+      'card_collection__card_size' => 'small',
+      'card_collection__featured' => 'false',
+    ]));
+    $this->assertNotEmpty($this->validate('card-collection', ['card_collection__type' => 'masonry']));
+    $this->assertNotEmpty($this->validate('card-collection', ['card_collection__card_size' => 'medium']));
+  }
+
+  /**
    * Breadcrumbs (Wave 7, global chrome): a valid item trail passes.
    *
    * A missing required item field, or the absent required items array, fails.
