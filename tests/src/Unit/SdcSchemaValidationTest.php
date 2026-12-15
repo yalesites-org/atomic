@@ -253,6 +253,20 @@ class SdcSchemaValidationTest extends UnitTestCase {
   }
 
   /**
+   * Block Wrapper (Wave 5): every padding option passes; an invalid one fails.
+   */
+  public function testBlockWrapperPadding(): void {
+    foreach (['padding-default', 'padding-no-top', 'padding-no-bottom', 'padding-no-padding'] as $padding) {
+      $this->assertSame([], $this->validate('block-wrapper', [
+        'block_wrapper__label' => 'Contact Info',
+        'block_wrapper__heading__level' => '3',
+        'block_wrapper__extra_classes' => $padding,
+      ]), $padding);
+    }
+    $this->assertNotEmpty($this->validate('block-wrapper', ['block_wrapper__extra_classes' => 'padding-huge']));
+  }
+
+  /**
    * Wrapped Callout (Wave 2): valid dials pass; an invalid theme fails.
    */
   public function testWrappedCallout(): void {
