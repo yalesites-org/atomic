@@ -273,6 +273,14 @@ class SdcSchemaValidationTest extends UnitTestCase {
   }
 
   /**
+   * Related Content (Wave 5): a valid width passes; an invalid one fails.
+   */
+  public function testRelatedContentWidth(): void {
+    $this->assertSame([], $this->validate('related-content', ['related_content__width' => 'content']));
+    $this->assertNotEmpty($this->validate('related-content', ['related_content__width' => 'nope']));
+  }
+
+  /**
    * Quick Links (Wave 2): a valid variation passes; an invalid one fails.
    */
   public function testQuickLinks(): void {
