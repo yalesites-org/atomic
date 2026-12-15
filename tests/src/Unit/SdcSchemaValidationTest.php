@@ -371,6 +371,26 @@ class SdcSchemaValidationTest extends UnitTestCase {
   }
 
   /**
+   * Reference Card embeds Card Collection and must pass every non-nullable prop.
+   *
+   * An embed does not apply schema defaults, so a prop the wrapper leaves out
+   * reaches validation as NULL and the whole block throws at render time.
+   */
+  public function testReferenceCardPassesRequiredCardCollectionProps(): void {
+    $twig = file_get_contents(__DIR__ . '/../../../components/reference-card/reference-card.twig');
+    preg_match("/embed 'atomic:card-collection' with \{(.*?)\} only/s", $twig, $m);
+    $this->assertNotEmpty($m, 'reference-card.twig should embed atomic:card-collection.');
+    preg_match_all('/^\s*(\w+):/m', $m[1], $keys);
+    $passed = $keys[1];
+    foreach ($this->propsSchema('card-collection')->properties as $prop => $def) {
+      $types = (array) $def->type;
+      if (!in_array('null', $types, TRUE)) {
+        $this->assertContains($prop, $passed, "reference-card.twig must pass $prop to card-collection.");
+      }
+    }
+  }
+
+  /**
    * Breadcrumbs (Wave 7, global chrome): a valid item trail passes.
    *
    * A missing required item field, or the absent required items array, fails.
