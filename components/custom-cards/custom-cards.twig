@@ -6,6 +6,7 @@
 {% set cc_cards %}{{ block('cards')|raw }}{% endset %}
 {% embed '@organisms/custom-card-collection/yds-custom-card-collection.twig' with {
   custom_card_collection__heading: custom_card_collection__heading,
+  custom_card_collection__card_size: custom_card_collection__card_size,
   custom_card_collection__width: custom_card_collection__width,
   cc_cards: cc_cards,
   directory: directory,

@@ -636,6 +636,20 @@ class SdcSchemaValidationTest extends UnitTestCase {
   }
 
   /**
+   * Custom Cards: the card size prop accepts large and small, nothing else.
+   */
+  public function testCustomCardsCardSize(): void {
+    foreach (['large', 'small'] as $size) {
+      $this->assertSame([], $this->validate('custom-cards', [
+        'custom_card_collection__card_size' => $size,
+      ]));
+    }
+    $this->assertNotEmpty($this->validate('custom-cards', [
+      'custom_card_collection__card_size' => 'huge',
+    ]));
+  }
+
+  /**
    * Reference Card (Wave 5): a valid featured flag passes; a bad one fails.
    */
   public function testReferenceCardValid(): void {
