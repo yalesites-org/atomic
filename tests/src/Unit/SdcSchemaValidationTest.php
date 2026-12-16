@@ -413,6 +413,31 @@ class SdcSchemaValidationTest extends UnitTestCase {
   }
 
   /**
+   * Alert (Wave 3): valid types and NULLs pass; an unknown type fails.
+   */
+  public function testAlert(): void {
+    foreach (['announcement', 'marketing', 'emergency'] as $type) {
+      $this->assertSame([], $this->validate('alert', [
+        'alert__id' => 1,
+        'alert__type' => $type,
+        'alert__heading' => 'Heading',
+        'alert__content' => '<p>Body</p>',
+        'alert__link__content' => 'Read more',
+        'alert__link__url' => 'https://example.com',
+      ]));
+    }
+    $this->assertSame([], $this->validate('alert', [
+      'alert__id' => 'abc',
+      'alert__type' => NULL,
+      'alert__heading' => NULL,
+      'alert__content' => NULL,
+      'alert__link__content' => NULL,
+      'alert__link__url' => NULL,
+    ]));
+    $this->assertNotEmpty($this->validate('alert', ['alert__type' => 'banner']));
+  }
+
+  /**
    * Breadcrumbs (Wave 7, global chrome): a valid item trail passes.
    *
    * A missing required item field, or the absent required items array, fails.
