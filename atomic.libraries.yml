@@ -50,6 +50,7 @@ accordion:
 alert:
   js:
     node_modules/@yalesites-org/component-library-twig/dist/js/components/02-molecules/alert/yds-alert.js: {}
+    node_modules/@yalesites-org/component-library-twig/dist/js/components/02-molecules/alert/reset-alerts.js: {}
   dependencies:
     - core/once
 primary-nav:
