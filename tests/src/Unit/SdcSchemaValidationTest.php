@@ -775,4 +775,26 @@ class SdcSchemaValidationTest extends UnitTestCase {
     ]));
   }
 
+  /**
+   * Modal: id is required; title and calendar_events are optional.
+   */
+  public function testModalSchema(): void {
+    $this->assertSame([], $this->validate('modal', [
+      'id' => 'gallery-modal',
+      'title' => 'Details',
+    ]));
+    $this->assertSame([], $this->validate('modal', [
+      'id' => 'calendar-modal',
+      'title' => NULL,
+      'calendar_events' => TRUE,
+    ]));
+    // A modal with no id cannot be targeted by its trigger.
+    $this->assertNotEmpty($this->validate('modal', ['title' => 'No id']));
+    // A non-boolean calendar_events fails predictably.
+    $this->assertNotEmpty($this->validate('modal', [
+      'id' => 'm',
+      'calendar_events' => 'yes',
+    ]));
+  }
+
 }
