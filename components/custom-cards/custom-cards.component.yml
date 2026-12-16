@@ -13,6 +13,11 @@ props:
       type:
         - string
         - "null"
+    custom_card_collection__card_size:
+      title: Card size (dial)
+      type: string
+      enum: [small, large]
+      default: small
     custom_card_collection__width:
       title: Width
       type: string
