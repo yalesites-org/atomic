@@ -86,8 +86,26 @@ tabs:
     - core/once
 gallery:
   js:
-    node_modules/@yalesites-org/component-library-twig/dist/js/components/03-organisms/galleries/media-grid/yds-media-grid-interactive.js: {}
+    # A real ES module: the Media Grid and the Slideshow both import the shared
+    # gallery viewer, so Rollup hoists it into dist/assets/. Loaded as a classic
+    # script, its top-level `import` is a parse-time SyntaxError and
+    # Drupal.behaviors.mediaGridInteractive never registers. See the `calendar`
+    # library and component-library-twig's scripts/dist-module-format.test.mjs.
+    node_modules/@yalesites-org/component-library-twig/dist/js/components/03-organisms/galleries/media-grid/yds-media-grid-interactive.js:
+      attributes:
+        type: module
+      preprocess: false
   dependencies:
+    - core/once
+media-slideshow:
+  js:
+    # An ES module for the same reason as `gallery` above.
+    node_modules/@yalesites-org/component-library-twig/dist/js/components/03-organisms/galleries/media-slideshow/yds-media-slideshow.js:
+      attributes:
+        type: module
+      preprocess: false
+  dependencies:
+    - core/drupal
     - core/once
 background-video:
   js:
