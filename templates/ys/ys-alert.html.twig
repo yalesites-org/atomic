@@ -1,10 +1,9 @@
-{{ attach_library('atomic/alert' )}}
-
-{% include "@molecules/alert/yds-alert.twig" with {
+{{ include('atomic:alert', {
   alert__id: id,
   alert__type: type,
   alert__heading: headline,
   alert__content: message,
   alert__link__content: link_title,
   alert__link__url: link_url,
-} %}
+  directory: directory,
+}, with_context = false) }}

@@ -1,0 +1,17 @@
+{#
+ # SDC thin wrapper for the Alert molecule. Props-only: every prop is passed
+ # straight to the canonical CLT template. JS (toggle and remembered state)
+ # attaches via libraryOverrides (atomic/alert). The CLT template reads
+ # alert__state and alert__toggle__aria_expanded as internal state, so neither
+ # is a prop. directory is threaded for the icon sprite path.
+ # See docs/sdc/recipe-convert-a-component-to-sdc.md.
+ #}
+{{ include('@molecules/alert/yds-alert.twig', {
+  alert__id: alert__id,
+  alert__type: alert__type,
+  alert__heading: alert__heading,
+  alert__content: alert__content,
+  alert__link__content: alert__link__content,
+  alert__link__url: alert__link__url,
+  directory: directory,
+}, with_context = false) }}
