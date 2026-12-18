@@ -19,6 +19,8 @@ global:
 disable-menu:
   js:
     js/disable-menu.js: {}
+  dependencies:
+    - core/drupal
 views-basic-filter-status:
   js:
     js/views-basic-filter-status.js: {}
