@@ -2,32 +2,73 @@
 
 {% block content %}
 
-  {{ attach_library('atomic/gallery') }}
-
   {% if parentNode == 'post' or parentNode == 'event' %}
     {% set media_grid__width = "content" %}
   {% else %}
     {% set media_grid__width = "site" %}
   {% endif %}
 
-  {% embed "@organisms/galleries/media-grid/yds-media-grid.twig" with {
-    media_grid__heading: content.field_heading.0,
-    media_grid__variation: 'interactive',
-    media_grid__width: media_grid__width,
-  } %}
+  {#
+    gallery_layout is set by ys_themes_preprocess_block(): 'grid' or 'slideshow'.
+    Anything else, including empty, renders the Grid exactly as before.
+  #}
+  {% if gallery_layout == 'slideshow' %}
 
-    {% block media_grid__items %}
-      {% include "@atomic/paragraphs/_gallery-item.twig" with {
-        item_variation: 'thumbnail',
+    {#
+      Build the Slideshow's items from the Gallery items. A Gallery with no
+      images renders nothing, so no empty carousel with dimmed buttons.
+    #}
+    {% set slideshow_items = [] %}
+    {% for item in content.field_gallery_items['#items'] %}
+      {% set item_media = item.entity.entityTypeId == 'paragraph' ? item.entity.field_media.0.entity : null %}
+      {% set item_file = item_media ? item_media.field_media_image.0.entity : null %}
+      {% if item_file %}
+        {% set slideshow_items = slideshow_items|merge([{
+          image__src: item_file.uri.value|image_style('3_2_1440'),
+          image__srcset: item_file.uri.value|image_style('3_2_640') ~ ' 640w, ' ~ item_file.uri.value|image_style('3_2_960') ~ ' 960w, ' ~ item_file.uri.value|image_style('3_2_1440') ~ ' 1440w',
+          image__alt: item_media.field_media_image.0.alt,
+          image__width: 1440,
+          image__height: 960,
+          media_grid__modal__heading: item.entity.field_heading.value,
+          media_grid__modal__text: item.entity.field_text.0.processed,
+        }]) %}
+      {% endif %}
+    {% endfor %}
+
+    {% if slideshow_items %}
+      {{ attach_library('atomic/media-slideshow') }}
+
+      {% include "@organisms/galleries/media-slideshow/yds-media-slideshow.twig" with {
+        media_slideshow__heading: content.field_heading.0,
+        media_slideshow__width: media_grid__width,
+        media_grid__items: slideshow_items,
       } %}
-    {% endblock %}
+    {% endif %}
 
-    {% block media_grid__modal %}
-      {% include "@atomic/paragraphs/_gallery-item.twig" with {
-        item_variation: 'modal',
-      } %}
-    {% endblock %}
+  {% else %}
 
-  {% endembed %}
+    {{ attach_library('atomic/gallery') }}
+
+    {% embed "@organisms/galleries/media-grid/yds-media-grid.twig" with {
+      media_grid__heading: content.field_heading.0,
+      media_grid__variation: 'interactive',
+      media_grid__width: media_grid__width,
+    } %}
+
+      {% block media_grid__items %}
+        {% include "@atomic/paragraphs/_gallery-item.twig" with {
+          item_variation: 'thumbnail',
+        } %}
+      {% endblock %}
+
+      {% block media_grid__modal %}
+        {% include "@atomic/paragraphs/_gallery-item.twig" with {
+          item_variation: 'modal',
+        } %}
+      {% endblock %}
+
+    {% endembed %}
+
+  {% endif %}
 
 {% endblock %}
