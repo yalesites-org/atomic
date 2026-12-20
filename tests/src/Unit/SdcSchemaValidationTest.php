@@ -674,6 +674,24 @@ class SdcSchemaValidationTest extends UnitTestCase {
   }
 
   /**
+   * Component Wrapper (Wave 5): component__modifiers takes an array of strings.
+   */
+  public function testComponentWrapperModifiers(): void {
+    $this->assertSame([], $this->validate('component-wrapper', [
+      'component__modifiers' => ['no-top-margin'],
+    ]));
+    $this->assertSame([], $this->validate('component-wrapper', [
+      'component__modifiers' => NULL,
+    ]));
+    $this->assertNotEmpty($this->validate('component-wrapper', [
+      'component__modifiers' => 'no-top-margin',
+    ]));
+    $this->assertNotEmpty($this->validate('component-wrapper', [
+      'component__modifiers' => [1],
+    ]));
+  }
+
+  /**
    * Custom Cards (Wave 5): a wrong-typed prop fails.
    *
    * The schema has no enums, so the invalid case is a type violation.

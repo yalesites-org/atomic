@@ -30,6 +30,17 @@ props:
       title: Label heading level
       type: string
       default: "2"
+    component__modifiers:
+      title: Modifiers
+      description: >
+        BEM modifiers for the wrapper. Each value renders as
+        component-wrapper--{value}.
+      type:
+        - array
+        - "null"
+      items:
+        type: string
+      default: []
 slots:
   inner:
     title: Inner content
