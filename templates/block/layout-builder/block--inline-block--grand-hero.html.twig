@@ -25,6 +25,8 @@
     grand_hero__video: gh_is_video ? 'true' : 'false',
     grand_hero__has_overlay_image: gh_has_overlay,
     grand_hero__video_playback: content.field_style_video_playback.0['#markup'],
+    grand_hero__cta_type: content.field_style_cta_type.0['#markup'],
+    grand_hero__cta_style: content.field_button_style_consistency.0['#markup'],
   } %}
     {% block heading %}{{ content.field_heading }}{% endblock %}
     {% block snippet %}{{ content.field_text.0 }}{% endblock %}

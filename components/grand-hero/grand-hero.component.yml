@@ -89,6 +89,16 @@ props:
         - string
         - "null"
       enum: [loop, once, null]
+    grand_hero__cta_type:
+      title: Call to action type (field_style_cta_type)
+      type:
+        - string
+        - "null"
+    grand_hero__cta_style:
+      title: Call to action button style (field_button_style_consistency)
+      type:
+        - string
+        - "null"
     grand_hero__has_overlay_image:
       title: Has overlay image
       description: True when an overlay image is provided (with replace_heading).
