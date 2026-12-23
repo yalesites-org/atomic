@@ -40,6 +40,7 @@
 
       {% include "@organisms/galleries/media-slideshow/yds-media-slideshow.twig" with {
         media_slideshow__heading: content.field_heading.0,
+        media_slideshow__label: gallery_label,
         media_slideshow__width: media_grid__width,
         media_grid__items: slideshow_items,
       } %}
