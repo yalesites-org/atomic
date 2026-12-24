@@ -50,6 +50,7 @@ accordion:
 alert:
   js:
     node_modules/@yalesites-org/component-library-twig/dist/js/components/02-molecules/alert/yds-alert.js: {}
+    node_modules/@yalesites-org/component-library-twig/dist/js/components/02-molecules/alert/reset-alerts.js: {}
   dependencies:
     - core/once
 primary-nav:
@@ -83,6 +84,18 @@ tabs:
   js:
     node_modules/@yalesites-org/component-library-twig/dist/js/components/02-molecules/tabs/yds-tabs.js: {}
   dependencies:
+    - core/once
+modal:
+  js:
+    # An ES module: yds-modal.js imports micromodal, which Rollup hoists out into
+    # dist/assets/ when the calendar bundle shares it. See the calendar entry
+    # below for the full rationale.
+    node_modules/@yalesites-org/component-library-twig/dist/js/components/02-molecules/modal/yds-modal.js:
+      attributes:
+        type: module
+      preprocess: false
+  dependencies:
+    - core/drupal
     - core/once
 gallery:
   js:

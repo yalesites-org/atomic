@@ -1,0 +1,41 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Modal
+status: stable
+group: Molecules
+description: >
+  An accessible modal dialog (overlay, close button, focus trap) with JavaScript
+  behavior. Thin SDC wrapper over @molecules/modal/yds-modal.twig; JS via
+  libraryOverrides (atomic/modal). Open it with a trigger carrying
+  data-micromodal-trigger="<id>".
+libraryOverrides:
+  dependencies:
+    - atomic/modal
+props:
+  type: object
+  required:
+    - id
+  properties:
+    id:
+      title: Modal id
+      description: >
+        Unique id of the modal. A trigger opens it with data-micromodal-trigger,
+        and the dialog title gets "<id>-title" for aria-labelledby.
+      type: string
+    title:
+      title: Title
+      description: Text of the dialog heading.
+      type:
+        - string
+        - "null"
+    calendar_events:
+      title: Calendar events list
+      description: >
+        When true, emits the hidden events list that the calendar script fills
+        in after a day click.
+      type: boolean
+      default: false
+slots:
+  content:
+    title: Content
+    required: false
+    description: The body of the dialog.

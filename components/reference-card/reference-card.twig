@@ -1,0 +1,20 @@
+{#
+ # SDC thin wrapper for a single Reference Card. It renders through the
+ # card-collection SDC, which owns the collection markup. The referenced content
+ # is passed in as the cards slot. directory is threaded for nested atoms.
+ # See docs/sdc/recipe-convert-a-component-to-sdc.md.
+ #}
+{% set rc_cards %}{{ block('cards')|raw }}{% endset %}
+{% embed 'atomic:card-collection' with {
+  card_collection__source_type: card_collection__source_type,
+  card_collection__type: card_collection__type,
+  card_collection__card_size: 'large',
+  card_collection__width: card_collection__width,
+  card_collection__featured: card_collection__featured,
+  animate__item: animate__item,
+  rc_cards: rc_cards,
+  directory: directory,
+} only %}
+  {% block cards %}{{ rc_cards|raw }}{% endblock %}
+{% endembed %}
+{% if false %}{% block cards %}{% endblock %}{% endif %}
