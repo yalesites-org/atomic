@@ -57,9 +57,10 @@ start when you push your resolution.
 2. Resolve each conflict by hand. Never use `-X ours` or `-X theirs`: that silently drops
    the hotfix or the upgrade.
 3. For the `@yalesites-org/component-library-twig` pin in `package.json` and for
-   `package-lock.json`: keep `develop`'s pin, because once `develop` pins a newer major
-   than `main` every backmerge conflicts there. Take `develop`'s `package-lock.json`, then
-   run `npm install` so the lock matches the pin you kept.
+   `package-lock.json`: keep `develop`'s pin if it is a newer major than `main`'s,
+   otherwise take the newer version. Once `develop` pins a newer major, expect a conflict
+   there. Take `develop`'s `package-lock.json`, then run `npm install` so the
+   lock matches the pin you kept.
 4. Push the branch, wait for checks, and merge the PR with a merge commit.
 
 ## Branch protection (applied by a repo admin)
