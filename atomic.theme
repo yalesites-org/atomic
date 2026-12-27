@@ -6,6 +6,7 @@
  */
 
 use Drupal\node\Entity\Node;
+use Drupal\Component\Utility\Html;
 use Drupal\Core\Cache\Cache;
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
@@ -620,6 +621,22 @@ function atomic_media_view_alter(array &$build, MediaInterface $entity, EntityVi
   if ($parent instanceof Node && $parent->bundle() === 'resource') {
     unset($build['#contextual_links']);
   }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for the Gallery block.
+ *
+ * The heading is formatted text, so the Slideshow cannot name itself from the
+ * render array. Hand it the title as plain text; the attribute escapes it.
+ */
+function atomic_preprocess_block__inline_block__gallery(array &$variables): void {
+  $items = $variables['content']['field_heading']['#items'] ?? NULL;
+  $heading = (string) ($items?->first()?->processed ?? '');
+  // Keep paragraphs and line breaks from running words together, and treat a
+  // heading of only blank markup as untitled.
+  $text = strip_tags(preg_replace('@</p>|<br\s*/?>@i', '$0 ', $heading));
+  $label = trim(preg_replace('/\s+/u', ' ', Html::decodeEntities($text)));
+  $variables['gallery_label'] = $label !== '' ? $label : 'Gallery';
 }
 
 /**

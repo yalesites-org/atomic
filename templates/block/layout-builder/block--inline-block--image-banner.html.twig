@@ -26,7 +26,17 @@
           figure__caption__label: 'Banner caption',
         } %}
           {% block image__image %}
-            {{ content.field_media }}
+            {# The block display crops the media to 16:5 (banner_16_5), which
+               suits the short and mini sizes. A tall banner is far taller than
+               16:5, so that crop is scaled up to fill it. Render the uncropped
+               media instead, the same as Grand Hero does. #}
+            {% if image_banner__image_size == 'tall' %}
+              {% if content.field_media.0['#media'] %}
+                {{ drupal_entity('media', content.field_media.0['#media'].id, 'default') }}
+              {% endif %}
+            {% else %}
+              {{ content.field_media }}
+            {% endif %}
           {% endblock %}
         {% endembed %}
       {% endif %}
