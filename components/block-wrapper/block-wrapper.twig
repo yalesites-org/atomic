@@ -1,0 +1,18 @@
+{#
+ # SDC thin wrapper for the Block Wrapper. The wrapped content is injected into
+ # the CLT block_wrapper__inner block. directory is threaded for nested atoms.
+ # See docs/sdc/recipe-convert-a-component-to-sdc.md.
+ #}
+{% set bw_inner %}{{ block('inner')|raw }}{% endset %}
+{% embed '@organisms/block-wrapper/yds-block-wrapper.twig' with {
+  block_wrapper__label: block_wrapper__label,
+  block_wrapper__heading__level: block_wrapper__heading__level,
+  block_wrapper__modifiers: block_wrapper__modifiers,
+  block_wrapper__blockname: block_wrapper__blockname,
+  block_wrapper__extra_classes: block_wrapper__extra_classes,
+  bw_inner: bw_inner,
+  directory: directory,
+} only %}
+  {% block block_wrapper__inner %}{{ bw_inner|raw }}{% endblock %}
+{% endembed %}
+{% if false %}{% block inner %}{% endblock %}{% endif %}

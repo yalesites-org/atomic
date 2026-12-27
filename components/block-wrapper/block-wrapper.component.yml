@@ -1,0 +1,63 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Block Wrapper
+status: stable
+group: Organisms
+description: >
+  Wraps a block's content with an optional label heading and padding options.
+  Thin SDC wrapper over @organisms/block-wrapper/yds-block-wrapper.twig. The
+  CLT template sets the label heading level to 2 whenever a label is given, so
+  block_wrapper__heading__level is accepted for callers that pass it but does
+  not change the output. Styles ship in the global atomic stylesheet, so no
+  libraryOverrides are needed.
+props:
+  type: object
+  properties:
+    block_wrapper__label:
+      title: Label
+      description: Optional heading label above the wrapped content.
+      type:
+        - string
+        - "null"
+    block_wrapper__heading__level:
+      title: Label heading level
+      description: >
+        Heading level requested for the label. Currently ignored by the CLT
+        template, which always renders the label as an h2.
+      type:
+        - string
+        - integer
+        - "null"
+    block_wrapper__modifiers:
+      title: Modifiers
+      description: BEM modifiers for the block wrapper.
+      type:
+        - array
+        - "null"
+      items:
+        type: string
+    block_wrapper__blockname:
+      title: Block name
+      description: BEM block name override.
+      type:
+        - string
+        - "null"
+    block_wrapper__extra_classes:
+      title: Padding options
+      description: >
+        Padding configuration, applied as a class on the block wrapper.
+      type:
+        - string
+        - "null"
+      enum:
+        - padding-default
+        - padding-no-top
+        - padding-no-bottom
+        - padding-no-padding
+        - null
+      default: padding-default
+slots:
+  inner:
+    title: Inner content
+    required: true
+    description: >
+      The wrapped content. Injected into the CLT block_wrapper__inner block.

@@ -1,0 +1,15 @@
+{#
+ # SDC thin wrapper for the Modal molecule. The content slot is captured as
+ # Markup so the template's bare {{ content }} does not double-escape it. JS
+ # attaches via libraryOverrides (atomic/modal).
+ #}
+{% set modal_content %}{{ block('content')|raw }}{% endset %}
+{% include '@molecules/modal/yds-modal.twig' with {
+  id: id,
+  title: title,
+  calendar_events: calendar_events|default(false),
+  content: modal_content,
+} only %}
+{% if false %}
+  {% block content %}{% endblock %}
+{% endif %}

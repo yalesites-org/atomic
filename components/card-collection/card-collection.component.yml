@@ -1,0 +1,66 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Card Collection
+status: stable
+group: Organisms
+description: >
+  A list of cards laid out as a grid or list. Thin SDC wrapper over
+  @organisms/card-collection/yds-card-collection.twig. The rendered cards and
+  the optional filters are handed in through slots. When the cards slot renders
+  nothing, the whole collection is omitted (no empty list).
+props:
+  type: object
+  properties:
+    card_collection__type:
+      title: Collection type (dial)
+      type: string
+      enum: [grid, list, condensed, single, profile-directory]
+      default: grid
+    card_collection__card_size:
+      title: Card size (dial)
+      type: string
+      enum: [large, small]
+      default: large
+    card_collection__featured:
+      title: Featured
+      description: '"true" or "false" (a string, not a boolean).'
+      type: string
+      enum:
+        - "true"
+        - "false"
+      default: "true"
+    card_collection__with_images:
+      title: With images
+      type:
+        - string
+        - boolean
+        - "null"
+    card_collection__heading:
+      title: Heading
+      type:
+        - string
+        - "null"
+    card_collection__width:
+      title: Width
+      type: string
+      default: site
+    card_collection__source_type:
+      title: Source node type
+      description: The referenced node's bundle (drives the card layout).
+      type:
+        - string
+        - "null"
+    animate__item:
+      title: Animate item
+      type: string
+      default: enabled
+slots:
+  cards:
+    title: Cards
+    description: >
+      The rendered cards, passed in as captured markup. Replaces the CLT
+      card_collection__cards block.
+  filters:
+    title: Filters
+    description: >
+      Optional filter controls shown above the list. Replaces the CLT
+      card_collection__filters block.

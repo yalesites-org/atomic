@@ -20,13 +20,17 @@
  */
 #}
 
-  {% embed "@organisms/component-wrapper/yds-component-wrapper.twig" with {
-    component_width: 'site',
+  {# The SDC embed has its own `attributes`; keep this template's under another name. #}
+  {% set message_attributes = attributes|without('role', 'aria-label') %}
+  {% embed "atomic:component-wrapper" with {
+    component_wrapper__width: 'site',
+    component_wrapper__alignment: 'center',
+    component_wrapper__heading__level: '2',
   } %}
-    {% block component_wrapper_inner %}
+    {% block inner %}
      <div data-drupal-messages>
       {% for type, messages in message_list %}
-        <div role="contentinfo" aria-label="{{ status_headings[type] }}"{{ attributes|without('role', 'aria-label') }}>
+        <div role="contentinfo" aria-label="{{ status_headings[type] }}"{{ message_attributes }}>
           {% if type == 'error' %}
             <div role="alert">
           {% endif %}

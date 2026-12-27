@@ -1,0 +1,34 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Related Content
+status: stable
+group: Molecules
+description: >
+  A heading plus an already-rendered Views block, shown at the bottom of nodes
+  that have related content. Thin SDC wrapper over
+  @molecules/related-content/yds-related-content.twig. The molecule CSS is part
+  of the global library, so no libraryOverrides are needed.
+props:
+  type: object
+  properties:
+    related_content__heading:
+      title: Heading
+      description: Heading shown above the related content list.
+      type: string
+      default: Related Content
+    related_content__heading_id:
+      title: Heading id
+      description: >
+        Id placed on the h2 and referenced by aria-labelledby on the section.
+        Override it when more than one instance renders on the same page.
+      type: string
+      default: related-content-heading
+    related_content__width:
+      title: Width
+      type: string
+      enum: [site, content]
+      default: site
+slots:
+  view:
+    title: Related content view
+    required: false
+    description: The rendered Views markup listing the related items.

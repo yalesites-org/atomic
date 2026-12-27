@@ -1,0 +1,26 @@
+{#
+ # SDC thin wrapper for the Card Collection organism. The rendered cards and the
+ # filters are captured from the slots and injected into the CLT
+ # card_collection__cards and card_collection__filters blocks. An empty cards
+ # slot makes the CLT template omit the whole collection. directory is threaded
+ # for nested atoms. See docs/sdc/recipe-convert-a-component-to-sdc.md.
+ #}
+{% set cc_cards %}{{ block('cards')|raw }}{% endset %}
+{% set cc_filters %}{{ block('filters')|raw }}{% endset %}
+{% embed '@organisms/card-collection/yds-card-collection.twig' with {
+  card_collection__type: card_collection__type,
+  card_collection__card_size: card_collection__card_size,
+  card_collection__featured: card_collection__featured,
+  card_collection__with_images: card_collection__with_images,
+  card_collection__heading: card_collection__heading,
+  card_collection__width: card_collection__width,
+  card_collection__source_type: card_collection__source_type,
+  animate__item: animate__item,
+  cc_cards: cc_cards,
+  cc_filters: cc_filters,
+  directory: directory,
+} only %}
+  {% block card_collection__cards %}{{ cc_cards|raw }}{% endblock %}
+  {% block card_collection__filters %}{{ cc_filters|raw }}{% endblock %}
+{% endembed %}
+{% if false %}{% block cards %}{% endblock %}{% block filters %}{% endblock %}{% endif %}

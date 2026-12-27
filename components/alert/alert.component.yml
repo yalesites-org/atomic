@@ -1,0 +1,63 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Alert
+status: stable
+group: Molecules
+description: >
+  A sitewide alert banner with a dismiss or collapse toggle. Thin SDC wrapper
+  over @molecules/alert/yds-alert.twig; JS via libraryOverrides (atomic/alert).
+  The toggle dismisses announcement and marketing alerts and collapses
+  emergency alerts, and the state is remembered in localStorage per alert id.
+libraryOverrides:
+  dependencies:
+    - atomic/alert
+props:
+  type: object
+  properties:
+    alert__id:
+      title: Alert id
+      description: >
+        A unique id for the alert, used to remember its dismissed or collapsed
+        state between page loads. Must be unique to each site.
+      type:
+        - string
+        - number
+      examples:
+        - 1
+    alert__type:
+      title: Alert type
+      description: >
+        Controls the visual style and semantic meaning. Use emergency for urgent
+        situations, announcement for important notices, and marketing for
+        promotional content. The template applies announcement when absent.
+      type:
+        - string
+        - "null"
+      enum:
+        - announcement
+        - marketing
+        - emergency
+        - null
+    alert__heading:
+      title: Alert heading
+      description: The main heading text for the alert.
+      type:
+        - string
+        - "null"
+    alert__content:
+      title: Alert content
+      description: Additional descriptive content (supports HTML).
+      type:
+        - string
+        - "null"
+    alert__link__content:
+      title: Alert link text
+      description: Text for the optional call-to-action link.
+      type:
+        - string
+        - "null"
+    alert__link__url:
+      title: Alert link URL
+      description: URL for the optional call-to-action link. The link renders only with link text.
+      type:
+        - string
+        - "null"

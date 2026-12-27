@@ -3,10 +3,12 @@
  # For the default template, see `web/core/themes/stabel9/templates/views/views-view.html.twig`.
  #}
 
-{% embed "@organisms/component-wrapper/yds-component-wrapper.twig" with {
-  component_width: 'site',
+{% embed "atomic:component-wrapper" with {
+  component_wrapper__width: 'site',
+  component_wrapper__alignment: 'center',
+  component_wrapper__heading__level: '2',
 } %}
-  {% block component_wrapper_inner %}
+  {% block inner %}
     {{ title_prefix }}
     {{ title }}
     {{ title_suffix }}
@@ -67,11 +69,12 @@
         }
         ] %}
 
-      {% embed "@organisms/component-wrapper/yds-component-wrapper.twig" with {
+      {% embed "atomic:component-wrapper" with {
       component_wrapper__width: 'site',
       component_wrapper__alignment: 'left',
+      component_wrapper__heading__level: '2',
     } %}
-        {% block component_wrapper_inner %}
+        {% block inner %}
           {% include "@molecules/tabs/yds-tabs.twig" with {
             tabs__id: 'gsce-search',
             tabs: tabs,
